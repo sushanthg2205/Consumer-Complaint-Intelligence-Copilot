@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+.env
+*.log
+
+.streamlit/secrets.toml
+
+data/raw/*
+data/bronze/*
+data/silver/*
+data/gold/*
+
+!data/raw/.gitkeep
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+
+.ipynb_checkpoints/
+# Generated RAG search artifacts
+data/search/*
+!data/search/.gitkeep
+*.backup

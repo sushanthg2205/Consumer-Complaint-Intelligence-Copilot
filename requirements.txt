@@ -1,0 +1,14 @@
+
+pandas
+numpy
+pyarrow
+boto3
+python-dotenv
+pyyaml
+pytest
+ruff
+streamlit
+duckdb==1.1.3
+requests
+sentence-transformers==3.2.1
+faiss-cpu==1.8.0.post1
