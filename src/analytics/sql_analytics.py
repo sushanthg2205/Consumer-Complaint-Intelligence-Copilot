@@ -23,9 +23,7 @@ def main():
 
     for view_name, filename in tables.items():
         connection.execute(
-            "CREATE VIEW {} AS SELECT * FROM read_parquet('{}')".format(
-                view_name, parquet_path(filename)
-            )
+            f"CREATE VIEW {view_name} AS SELECT * FROM read_parquet('{parquet_path(filename)}')"
         )
 
     queries = {

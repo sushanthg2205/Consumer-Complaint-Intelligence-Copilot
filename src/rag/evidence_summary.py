@@ -52,8 +52,8 @@ def build_evidence_summary(results):
         "",
         "LIMITATIONS:",
         "Counts describe only the retrieved records.",
-        "Sub-issue labels are metadata classifications, not proof "
-        "of the actual cause of a complaint."
+        ("Sub-issue labels are metadata classifications, not proof "
+        "of the actual cause of a complaint.")
     ])
 
     return "\n".join(lines)

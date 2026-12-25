@@ -4,7 +4,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 INPUT_FILE = Path("data/silver/consumer_complaints.parquet")
 OUTPUT_DIR = Path("data/search")
 
@@ -71,8 +70,7 @@ def main():
     output_df.to_parquet(OUTPUT_PARQUET, index=False)
 
     with open(OUTPUT_JSONL, "w", encoding="utf-8") as file:
-        for document in documents:
-            file.write(json.dumps(document, ensure_ascii=False) + "\n")
+        file.writelines(json.dumps(document, ensure_ascii=False) + "\n" for document in documents)
 
     print("=" * 55)
     print("COMPLAINT DOCUMENT PREPARATION COMPLETE")

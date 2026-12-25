@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -11,7 +11,7 @@ BRONZE_FILE = BRONZE_DIR / "consumer_complaints.parquet"
 def main():
     if not RAW_FILE.exists():
         raise FileNotFoundError(
-            "Raw complaints file not found: {}".format(RAW_FILE)
+            f"Raw complaints file not found: {RAW_FILE}"
         )
 
     BRONZE_DIR.mkdir(parents=True, exist_ok=True)
@@ -27,11 +27,11 @@ def main():
     if df["complaint_id"].duplicated().any():
         raise ValueError("Duplicate complaint IDs found.")
 
-    ingestion_time = datetime.now(timezone.utc).isoformat()
+    ingestion_time = datetime.now(UTC).isoformat()
 
     df["ingested_at"] = ingestion_time
     df["source_file"] = RAW_FILE.name
-    df["ingestion_date"] = datetime.now(timezone.utc).date().isoformat()
+    df["ingestion_date"] = datetime.now(UTC).date().isoformat()
 
     df.to_parquet(
         BRONZE_FILE,

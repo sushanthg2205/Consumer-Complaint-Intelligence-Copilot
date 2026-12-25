@@ -32,7 +32,7 @@ def main():
     ]
     if missing_columns:
         raise ValueError(
-            "Missing required columns: {}".format(missing_columns)
+            f"Missing required columns: {missing_columns}"
         )
 
     # Remove leading and trailing whitespace from text fields.

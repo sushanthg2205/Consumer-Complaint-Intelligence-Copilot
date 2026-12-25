@@ -1,7 +1,7 @@
 
-from src.rag.retriever import ComplaintRetriever
-from src.rag.evidence_summary import build_evidence_summary
 from src.rag.answer_builder import build_grounded_answer
+from src.rag.evidence_summary import build_evidence_summary
+from src.rag.retriever import ComplaintRetriever
 
 
 class ConsumerComplaintRAG:

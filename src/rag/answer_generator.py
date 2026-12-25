@@ -1,7 +1,7 @@
 
 import os
-import requests
 
+import requests
 
 OLLAMA_BASE_URL = os.getenv(
     "OLLAMA_BASE_URL",

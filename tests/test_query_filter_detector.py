@@ -2,7 +2,6 @@ import pytest
 
 from src.rag.query_filter_detector import detect_query_filters
 
-
 PRODUCTS = [
     "Checking or savings account",
     "Credit card",

@@ -1,5 +1,4 @@
 
-from collections import Counter
 
 from src.rag.retriever import ComplaintRetriever
 

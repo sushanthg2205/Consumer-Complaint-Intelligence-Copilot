@@ -6,7 +6,6 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-
 INDEX_FILE = Path("data/search/faiss_index/complaints.index")
 METADATA_FILE = Path("data/search/faiss_index/metadata.json")
 MODEL_NAME = "all-MiniLM-L6-v2"

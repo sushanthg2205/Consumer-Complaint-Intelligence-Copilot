@@ -718,10 +718,7 @@ def validate_mappings():
 
     if missing_narratives or missing_sub_issues:
         raise ValueError(
-            "Missing mappings. Narratives: {}. Sub-issues: {}".format(
-                missing_narratives,
-                missing_sub_issues,
-            )
+            f"Missing mappings. Narratives: {missing_narratives}. Sub-issues: {missing_sub_issues}"
         )
 
     for issue in sorted(all_issues):
@@ -729,12 +726,12 @@ def validate_mappings():
 
         if len(templates) < 20:
             raise ValueError(
-                "Issue {} has fewer than 20 templates.".format(issue)
+                f"Issue {issue} has fewer than 20 templates."
             )
 
         if len(templates) != len(set(templates)):
             raise ValueError(
-                "Duplicate narrative templates found for {}.".format(issue)
+                f"Duplicate narrative templates found for {issue}."
             )
 
 
@@ -750,7 +747,7 @@ def generate_complaint(index):
     )
 
     return {
-        "complaint_id": "CMP{:06d}".format(index),
+        "complaint_id": f"CMP{index:06d}",
         "date_received": received_date.isoformat(),
         "product": product,
         "sub_product": random.choice(product_info["sub_products"]),

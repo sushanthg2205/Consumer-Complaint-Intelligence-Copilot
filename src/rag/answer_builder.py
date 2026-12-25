@@ -1,14 +1,10 @@
+"""Build grounded answers from analytics and retrieved narratives."""
 
 from collections import Counter
 
 
 def build_grounded_answer(question, retrieved_results):
-    """
-    Build a factual answer using original complaint narratives.
-
-    Python controls all factual statements and counts.
-    No LLM-generated assumptions are used.
-    """
+    """Build an answer using original complaint narratives."""
 
     if not question or not question.strip():
         raise ValueError("Question cannot be empty.")
@@ -39,21 +35,80 @@ def build_grounded_answer(question, retrieved_results):
         "",
         f"{records_with_narratives} records contain an original complaint narrative.",
         "",
-        "CUSTOMER-REPORTED EXPERIENCES:"
+        "CUSTOMER-REPORTED EXPERIENCES:",
     ]
 
     for narrative, count in narrative_counts.most_common():
         lines.append(
-            f"- {count} record(s): \"{narrative}\""
+            f'- {count} record(s): "{narrative}"'
         )
 
     lines.extend([
         "",
         "LIMITATIONS:",
         "- These findings describe only the retrieved records.",
-        "- The descriptions above are taken directly from the indexed narratives.",
-        "- Structured metadata classifications are not treated as customer statements.",
-        "- The narratives may not explain the underlying cause of each complaint."
+        ("- The descriptions above are taken directly from "
+        "the indexed narratives."),
+        ("- Structured metadata classifications are not "
+        "treated as customer statements."),
+        ("- The narratives may not explain the underlying "
+        "cause of each complaint."),
+    ])
+
+    return "\n".join(lines)
+
+
+def build_hybrid_answer(question, execution):
+    """Combine an exact analytics count with narrative evidence."""
+
+    if not question or not question.strip():
+        raise ValueError("Question cannot be empty.")
+
+    result = execution["result"]
+
+    if result.get("tool") != "hybrid_search":
+        raise ValueError("Expected a hybrid_search result.")
+
+    analytics = result["analytics"]
+    retrieval = result["retrieval"]
+
+    total = analytics["total_complaints"]
+    filters = execution.get("filters", {})
+    records = retrieval.get("results", [])
+
+    lines = [
+        "COMPLAINT ANALYTICS",
+        "",
+        f"Total matching complaint records: {total:,}",
+    ]
+
+    if filters:
+        lines.extend([
+            "",
+            "APPLIED FILTERS:",
+        ])
+
+        for key, value in sorted(filters.items()):
+            lines.append(f"- {key.title()}: {value}")
+
+    lines.extend([
+        "",
+        "Source: DuckDB Silver complaint dataset.",
+        "",
+        "CUSTOMER NARRATIVE EVIDENCE",
+        "",
+        f"Retrieved records: {len(records)}",
+        "",
+        build_grounded_answer(question, records),
+        "",
+        "INTERPRETATION:",
+        ("- The total is calculated from the full dataset "
+        "matching the applied filters."),
+        ("- Retrieved narratives are supporting examples, "
+        "not the complete complaint population."),
+        ("- The count reflects the structured filters, "
+        "not every possible meaning of the question."),
+        "- The dataset contains synthetic complaint records.",
     ])
 
     return "\n".join(lines)
