@@ -467,6 +467,34 @@ The following integrations are planned enhancements, not deployed services.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for technical architecture and implementation details.
 
+---
+
+## Project Screenshots
+
+### 1. Dashboard Overview
+
+![Dashboard Overview](screenshots/01-dashboard-overview.png)
+
+### 2. Product Complaint Ranking
+
+![Product Ranking](screenshots/02-product-ranking.png)
+
+### 3. Monthly Complaint Trends
+
+![Monthly Complaint Trends](screenshots/03-monthly-complaint-trends.png)
+
+### 4. Personal Loan Issue Ranking
+
+![Personal Loan Issue Ranking](screenshots/04-personal-loan-issue-ranking.png)
+
+### 5. Personal Loan Complaint Evidence
+
+![Personal Loan Complaint Evidence](screenshots/05-personal-loan-complaint-evidence.png)
+
+### 6. Credit Card Complaint Evidence
+
+![Credit Card Complaint Evidence](screenshots/06-credit-card-complaint-evidence.png)
+
 ## Author
 
 **Sushanth Gundati**
